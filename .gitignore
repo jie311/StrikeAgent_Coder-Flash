@@ -2,8 +2,12 @@
 node_modules/
 dist/
 build/
+rust/backend-rs/target/
+backend/native/*.node
 .codegraph/
 frontend/tsconfig.tsbuildinfo
+frontend/.next/
+frontend/out/
 
 # 运行时数据：SQLite、审计结果、克隆的目标项目、上传文件
 backend/data/

@@ -1,4 +1,4 @@
-/** 与 backend/src/schema.ts SUBAGENTS_BY_LANG 路数对齐：每语言最多 4 路，CWE 面合并进同一智能体。 */
+/** 与后端语言专项路数对齐：每语言最多 4 路，CWE 面合并进同一智能体。 */
 export const SUBAGENT_LANES: Record<string, number> = {
   java: 4,
   go: 4,

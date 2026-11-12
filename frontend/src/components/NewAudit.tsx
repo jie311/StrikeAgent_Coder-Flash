@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { api } from '../lib/api';
 import type { AuditOptions, GithubAuditScope, GithubImportPreview } from '../lib/api';
-import { SUBAGENT_TRAIT_HINT, subagentCountForLanguage } from '../lib/subagents';
 
 const AUDIT_LANGUAGES: { id: string; label: string }[] = [
   { id: 'java', label: 'Java' },
@@ -365,11 +364,6 @@ export default function NewAudit({ onCreated }: { onCreated: () => void }) {
           <div className={'opt-row' + (auditLanguage ? ' on' : '')}>
             <div className="opt-text">
               <strong>审计语言</strong>
-              <span>
-                {auditLanguage
-                  ? `按 ${AUDIT_LANGUAGES.find((l) => l.id === auditLanguage)?.label || auditLanguage} 特性并发 ${subagentCountForLanguage(auditLanguage)} 路专项：${SUBAGENT_TRAIT_HINT[auditLanguage] || '该语言高危方向'}`
-                  : '每个项目只审一种语言；后端按该语言特性最多派 4 路专项智能体，CWE 面合并进同一路'}
-              </span>
             </div>
             <select
               className="input"

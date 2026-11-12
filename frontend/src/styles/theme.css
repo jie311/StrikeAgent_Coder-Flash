@@ -1,29 +1,29 @@
 :root {
-  --primary: #cc785c;
-  --primary-active: #a9583e;
-  --primary-disabled: #e6dfd8;
-  --ink: #141413;
-  --body: #3d3d3a;
-  --body-strong: #252523;
-  --muted: #6c6a64;
-  --muted-soft: #8e8b82;
-  --hairline: #e6dfd8;
-  --hairline-soft: #ebe6df;
-  --canvas: #faf9f5;
-  --surface-soft: #f5f0e8;
-  --surface-card: #efe9de;
-  --surface-cream-strong: #e8e0d2;
-  --surface-dark: #181715;
-  --surface-dark-elevated: #252320;
-  --surface-dark-soft: #1f1e1b;
+  --primary: #3b82f6;
+  --primary-active: #2563eb;
+  --primary-disabled: #dbe7fb;
+  --ink: #1b2a4a;
+  --body: #4a5a73;
+  --body-strong: #243352;
+  --muted: #7d8da3;
+  --muted-soft: #9aa8bc;
+  --hairline: #e3eaf3;
+  --hairline-soft: #eef3f9;
+  --canvas: #f4f7fc;
+  --surface-soft: #eef3fb;
+  --surface-card: #ffffff;
+  --surface-cream-strong: #e7eef8;
+  --surface-dark: #f7faff;
+  --surface-dark-elevated: #e8f1ff;
+  --surface-dark-soft: #f0f5fc;
   --on-primary: #ffffff;
-  --on-dark: #faf9f5;
-  --on-dark-soft: #a09d96;
-  --accent-teal: #5db8a6;
-  --accent-amber: #e8a55a;
-  --success: #5db872;
-  --warning: #d4a017;
-  --error: #c64545;
+  --on-dark: #1b2a4a;
+  --on-dark-soft: #6b7c93;
+  --accent-teal: #2fbf9b;
+  --accent-amber: #f5a524;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
 
   --sev-critical: #c64545;
   --sev-high: #cc785c;
@@ -52,9 +52,15 @@ body,
   height: 100%;
 }
 
+/* 开发模式的 Next 角标（N / Issue）不进入产品界面。 */
+nextjs-portal {
+  display: none !important;
+}
+
 body {
   margin: 0;
-  background: var(--canvas);
+  background-color: var(--canvas);
+  background-image: linear-gradient(180deg, #f7f9fe 0%, var(--canvas) 220px);
   color: var(--body);
   font-family: var(--sans);
   font-size: 14px;
@@ -211,7 +217,7 @@ select {
 .textarea:focus,
 .select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(204, 120, 92, 0.15);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
 }
 .textarea {
   resize: vertical;
@@ -221,9 +227,10 @@ select {
 
 .card {
   background: #fff;
-  border: 1px solid var(--hairline);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: var(--radius-lg);
   padding: 24px;
+  box-shadow: 0 10px 28px rgba(59, 109, 180, 0.08);
 }
 
 .badge {

@@ -17,7 +17,11 @@ import type {
   VerificationItem,
 } from './types';
 
-const http = axios.create({ baseURL: '/api', timeout: 30_000 });
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/$/, '');
+export function apiPath(path: string): string {
+  return `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
+}
+const http = axios.create({ baseURL: `${API_BASE}/api`, withCredentials: true, timeout: 30_000 });
 
 // —— 轻量客户端读缓存（stale-while-revalidate，零新依赖）——
 // 目的：切页 / 返回时先用上次结果"秒开"，同时后台校验刷新；并对并发相同请求去重
@@ -246,7 +250,7 @@ export const api = {
       .then((r) => r.data),
 
   projectEventArchiveUrl: (id: string) =>
-    `/api/projects/${encodeURIComponent(id)}/events/archive`,
+    apiPath(`/api/projects/${encodeURIComponent(id)}/events/archive`),
 
   getProjectVulnerability: (projectId: string, vulnerabilityId: string) =>
     http
@@ -256,9 +260,14 @@ export const api = {
   getVulnerability: (id: string) =>
     http.get<VulnRow>(`/vulnerabilities/${id}`).then((r) => r.data),
 
-  getEvents: (id: string, limit?: number) =>
+  getEvents: (id: string, limit?: number, since?: number) =>
     http
-      .get<AgentEvent[]>(`/projects/${id}/events`, limit ? { params: { limit } } : undefined)
+      .get<AgentEvent[]>(`/projects/${id}/events`, {
+        params: {
+          ...(limit ? { limit } : {}),
+          ...(since ? { since } : {}),
+        },
+      })
       .then((r) => r.data),
 
   /** 流程图阶段锚点（system 里程碑），不受 events?limit 截断影响。 */
@@ -326,15 +335,15 @@ export const api = {
     }
   ) => http.patch<Project>(`/projects/${id}`, fields).then((r) => r.data),
 
-  pause: (id: string) => http.post(`/projects/${id}/pause`).then((r) => r.data),
-  resume: (id: string) => http.post(`/projects/${id}/resume`).then((r) => r.data),
+  pause: (id: string) => http.post(`/projects/${id}/pause`, {}).then((r) => r.data),
+  resume: (id: string) => http.post(`/projects/${id}/resume`, {}).then((r) => r.data),
   verify: (id: string, opts?: { verify_history?: boolean }) =>
     http.post(`/projects/${id}/verify`, opts ?? {}).then((r) => r.data),
   verifyOne: (id: string, title: string) =>
     http
       .post<{ ok: boolean; queued: boolean; pending: boolean }>(`/projects/${id}/verify-one`, { title })
       .then((r) => r.data),
-  clearEnv: (id: string) => http.post(`/projects/${id}/env/clear`).then((r) => r.data),
+  clearEnv: (id: string) => http.post(`/projects/${id}/env/clear`, {}).then((r) => r.data),
   reconcileIdleContainers: (verifyPipeline = false) =>
     http
       .post<{
@@ -345,14 +354,14 @@ export const api = {
         errors: { projectId: string; error: string }[];
       }>('/projects/reconcile-idle-containers', { verifyPipeline })
       .then((r) => r.data),
-  retryEnv: (id: string) => http.post(`/projects/${id}/env/retry`).then((r) => r.data),
+  retryEnv: (id: string) => http.post(`/projects/${id}/env/retry`, {}).then((r) => r.data),
   vulnPocUrl: (projectId: string, title: string) =>
-    `/api/projects/${encodeURIComponent(projectId)}/vuln-poc?title=${encodeURIComponent(title)}`,
+    apiPath(`/api/projects/${encodeURIComponent(projectId)}/vuln-poc?title=${encodeURIComponent(title)}`),
   vulnMdUrl: (projectId: string, title: string) =>
-    `/api/projects/${encodeURIComponent(projectId)}/vuln-report.md?title=${encodeURIComponent(title)}`,
+    apiPath(`/api/projects/${encodeURIComponent(projectId)}/vuln-report.md?title=${encodeURIComponent(title)}`),
   downloadVulnReport: async (projectId: string, title: string) => {
     const res = await fetch(
-      `/api/projects/${encodeURIComponent(projectId)}/vuln-report.md?title=${encodeURIComponent(title)}`
+      apiPath(`/api/projects/${encodeURIComponent(projectId)}/vuln-report.md?title=${encodeURIComponent(title)}`)
     );
     if (!res.ok) {
       let msg = `下载失败（HTTP ${res.status}）`;
@@ -382,12 +391,12 @@ export const api = {
       .get<string>(`/projects/${projectId}/vuln-poc`, { params: { title }, responseType: 'text' as any })
       .then((r) => r.data as unknown as string),
   remove: (id: string) => http.delete(`/projects/${id}`).then((r) => r.data),
-  reaudit: (id: string) => http.post(`/projects/${id}/reaudit`).then((r) => r.data),
+  reaudit: (id: string) => http.post(`/projects/${id}/reaudit`, {}).then((r) => r.data),
   reverify: (id: string, opts?: { verify_history?: boolean }) =>
     http.post(`/projects/${id}/reverify`, opts ?? {}).then((r) => r.data),
   reverifyChain: (id: string) =>
-    http.post(`/projects/${id}/reverify-chain`).then((r) => r.data),
-  refull: (id: string) => http.post(`/projects/${id}/refull`).then((r) => r.data),
+    http.post(`/projects/${id}/reverify-chain`, {}).then((r) => r.data),
+  refull: (id: string) => http.post(`/projects/${id}/refull`, {}).then((r) => r.data),
   reprocess: (id: string, chainVerify = false) =>
     http.post(`/projects/${id}/reprocess`, { chainVerify }).then((r) => r.data),
   runStage: (id: string, stage: string, mode: 'only' | 'from', verifyHistory?: boolean) =>
@@ -426,9 +435,22 @@ export const api = {
       .then((r) => r.data),
 
   reportUrl: (id: string, download = false) =>
-    `/api/projects/${id}/report${download ? '?download=1' : ''}`,
+    apiPath(`/api/projects/${id}/report${download ? '?download=1' : ''}`),
+  login: (username: string, password: string) =>
+    http.post<{ user: { id: string; username: string; role: string } }>('/session', { username, password }).then((r) => {
+      if (typeof window !== 'undefined') sessionStorage.setItem('code_logged_in', '1');
+      return r.data;
+    }),
+  logout: () =>
+    http.delete('/session').then((r) => {
+      if (typeof window !== 'undefined') sessionStorage.removeItem('code_logged_in');
+      return r.data;
+    }),
+  session: () => http.get<{ user: { id: string; username: string; role: string } }>('/session').then((r) => r.data),
 
   getSettings: () => http.get<Settings>('/settings').then((r) => r.data),
+  testLlm: (body: { model?: string; baseUrl?: string; apiKey?: string }) =>
+    http.post<{ ok: boolean; error?: string; status?: number }>('/settings/llm-test', body).then((r) => r.data),
   saveSettings: (s: Partial<Settings>) =>
     http.put<Settings>('/settings', s).then((r) => r.data),
 

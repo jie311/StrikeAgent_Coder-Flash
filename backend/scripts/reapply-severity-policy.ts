@@ -4,7 +4,7 @@
  */
 import Database from 'better-sqlite3';
 import path from 'path';
-import { applySeverityPolicy, realTeamLabel } from '../src/severityPolicy';
+import { applySeverityPolicy, realTeamLabel } from '../src/rs';
 
 const dbPath = path.join(__dirname, '..', 'data', 'code.db');
 const db = new Database(dbPath);

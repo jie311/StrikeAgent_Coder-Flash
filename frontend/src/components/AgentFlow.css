@@ -1,17 +1,17 @@
 .agent-flow {
-  background: linear-gradient(160deg, #1c1b18 0%, #161512 60%, #1a1916 100%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   padding: 20px 20px 16px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 8px 28px rgba(59, 109, 180, 0.06);
 }
 .agent-flow::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 15% 0%, rgba(204, 120, 92, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 100%, rgba(93, 184, 166, 0.1), transparent 45%);
+  background: radial-gradient(circle at 12% 0%, rgba(59, 130, 246, 0.08), transparent 42%);
   pointer-events: none;
 }
 
@@ -42,7 +42,7 @@
   font-weight: 600;
   color: #fff;
   background: var(--primary);
-  box-shadow: 0 0 14px rgba(204, 120, 92, 0.5);
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
 }
 .step-meta {
   display: flex;
@@ -51,18 +51,18 @@
 }
 .step-caption {
   font-size: 11px;
-  color: var(--on-dark-soft);
+  color: var(--muted);
   letter-spacing: 0.5px;
 }
 .step-name {
   font-size: 15px;
   font-weight: 600;
-  color: var(--on-dark);
+  color: var(--ink);
 }
 .flow-progress {
   flex: 1;
   height: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-soft);
   border-radius: 9999px;
   overflow: hidden;
 }
@@ -70,7 +70,7 @@
   height: 100%;
   border-radius: 9999px;
   background: linear-gradient(90deg, var(--accent-teal), var(--primary));
-  box-shadow: 0 0 12px rgba(204, 120, 92, 0.5);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
   transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -99,7 +99,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.6px;
-  color: var(--on-dark-soft);
+  color: var(--muted);
   line-height: 1.3;
   z-index: 2;
 }
@@ -121,7 +121,7 @@
 }
 /* 待执行：极淡虚线，无流动 */
 .edge-pending {
-  stroke: rgba(255, 255, 255, 0.2);
+  stroke: #c5d4e8;
   stroke-dasharray: 3 5;
   opacity: 0.45;
 }
@@ -165,10 +165,10 @@
   fill: var(--primary);
 }
 .edge-endpoint-pending {
-  fill: rgba(255, 255, 255, 0.28);
+  fill: #c5d4e8;
 }
 .edge-chip {
-  fill: #1c1b18;
+  fill: #fff;
   stroke: var(--accent-teal);
   stroke-width: 1;
 }
@@ -176,7 +176,7 @@
   stroke: var(--primary);
 }
 .edge-chip-pending {
-  stroke: rgba(255, 255, 255, 0.22);
+  stroke: #c5d4e8;
 }
 .edge-label {
   font-size: 11px;
@@ -188,7 +188,7 @@
   fill: var(--primary);
 }
 .edge-label-pending {
-  fill: var(--on-dark-soft);
+  fill: var(--muted);
 }
 @media (prefers-reduced-motion: reduce) {
   .edge-done,
@@ -204,8 +204,8 @@
   align-items: center;
   gap: 9px;
   padding: 0 12px;
-  background: var(--surface-dark-elevated);
-  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  background: #fff;
+  border: 1.5px solid var(--hairline);
   border-radius: var(--radius-md);
   transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
   z-index: 1;
@@ -219,8 +219,8 @@
   justify-content: center;
   font-size: 13px;
   flex: none;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--on-dark-soft);
+  background: var(--surface-soft);
+  color: var(--muted);
 }
 .gnode-text {
   display: flex;
@@ -231,14 +231,14 @@
 .gnode-label {
   font-size: 13px;
   font-weight: 600;
-  color: var(--on-dark);
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .gnode-status {
   font-size: 10.5px;
-  color: var(--on-dark-soft);
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -263,10 +263,10 @@
 }
 .status-skipped .gnode-icon {
   background: rgba(160, 157, 150, 0.16);
-  color: var(--on-dark-soft);
+  color: var(--muted);
 }
 .status-skipped .gnode-status {
-  color: var(--on-dark-soft);
+  color: var(--muted);
 }
 
 /* 待执行 */
@@ -278,17 +278,17 @@
 /* 进行中：克制的呼吸光晕（不用旋转环，避免俗套） */
 .status-active {
   border-color: var(--primary);
-  background: var(--surface-dark-soft);
+  background: #f3f7ff;
   z-index: 2;
   animation: activeBreath 2.1s ease-in-out infinite;
 }
 @keyframes activeBreath {
   0%,
   100% {
-    box-shadow: 0 0 0 1px rgba(204, 120, 92, 0.4), 0 4px 16px rgba(204, 120, 92, 0.18);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4), 0 4px 16px rgba(59, 130, 246, 0.18);
   }
   50% {
-    box-shadow: 0 0 0 1px rgba(204, 120, 92, 0.85), 0 8px 28px rgba(204, 120, 92, 0.4);
+    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.85), 0 8px 28px rgba(59, 130, 246, 0.4);
   }
 }
 .status-active .gnode-icon {
@@ -297,15 +297,15 @@
   animation: iconPulse 1.4s ease-in-out infinite;
 }
 .status-active .gnode-status {
-  color: #f0b89f;
+  color: var(--primary);
 }
 @keyframes iconPulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(204, 120, 92, 0.55);
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
   }
   60% {
-    box-shadow: 0 0 0 6px rgba(204, 120, 92, 0);
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0);
   }
 }
 
@@ -326,10 +326,10 @@
   gap: 10px;
   margin-top: 16px;
   padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
   border-radius: var(--radius-md);
-  color: var(--on-dark);
+  color: var(--body);
   font-size: 13px;
   font-family: var(--mono);
 }
@@ -367,7 +367,7 @@
   gap: 8px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  border-top: 1px dashed var(--hairline);
 }
 .stage-runner-group {
   display: inline-flex;
@@ -379,40 +379,40 @@
   width: 1px;
   align-self: stretch;
   min-height: 22px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--hairline);
   margin: 0 4px;
 }
 .stage-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
   border-radius: 8px;
   padding: 4px 8px;
 }
 .stage-chip-name {
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--body);
 }
 .stage-btn {
   font-size: 11px;
   padding: 3px 8px;
   border-radius: 6px;
-  border: 1px solid rgba(204, 120, 92, 0.4);
-  background: rgba(204, 120, 92, 0.12);
-  color: var(--primary, #cc785c);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary, #3b82f6);
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s ease;
 }
 .stage-btn:hover {
-  background: rgba(204, 120, 92, 0.24);
+  background: rgba(59, 130, 246, 0.24);
 }
 .stage-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   border-color: rgba(160, 157, 150, 0.35);
-  color: var(--on-dark-soft);
+  color: var(--muted);
   background: transparent;
 }

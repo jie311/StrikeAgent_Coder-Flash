@@ -1,5 +1,5 @@
 /**
- * 组合链展示/过滤（与 backend/src/chainRceFilter.ts 保持同步）
+ * 组合链展示/过滤。后端判定在 Rust 里，这里是前端独立副本。
  */
 
 export type ChainLike = {

@@ -1,0 +1,1 @@
+{"type":"object","properties":{"has_registration":{"type":"boolean","description":"该 Web 应用是否提供“用户自助注册”功能（匿名访客可自行注册账号的入口/接口）。"},"register_default_on":{"type":"boolean","description":"在默认安装/初始配置下，用户自助注册是否对匿名访客开放（无需管理员手动开启即可注册）。无注册功能或无法判断时填 false。"},"reason":{"type":"string","description":"一句话中文理由（指出注册入口/路由与默认开关依据）"}},"required":["has_registration"]}

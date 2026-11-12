@@ -1,0 +1,49 @@
+[package]
+name = "backend-rs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "AGPL-3.0-only"
+description = "StrikeAgent Coder-Flash backend modules ported beside Node. Must not bind port 8787 or spawn audit Pi."
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+napi = ["dep:napi", "dep:napi-derive"]
+
+[[bin]]
+name = "code-api"
+path = "src/bin/code_api.rs"
+
+[[bin]]
+name = "backend-rs-shadow"
+path = "src/main.rs"
+
+[[bin]]
+name = "compare-get"
+path = "src/bin/compare_get.rs"
+
+[dependencies]
+napi = { version = "2", optional = true, features = ["async", "serde-json"] }
+napi-derive = { version = "2", optional = true }
+axum = { version = "0.8", features = ["multipart", "ws"] }
+encoding_rs = "0.8"
+flate2 = "1"
+hex = "0.4"
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "process", "rt-multi-thread", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors"] }
+uuid = { version = "1", features = ["v4"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+http-body-util = "0.1"
+
+[build-dependencies]
+napi-build = "2"

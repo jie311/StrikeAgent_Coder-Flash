@@ -108,10 +108,9 @@ function probeHealth(timeoutMs = HEALTH_TIMEOUT_MS) {
 }
 
 function resolveEntry() {
-  require.resolve('tsx');
   return {
-    cmd: process.execPath,
-    args: ['--disable-warning=DEP0169', '--import', 'tsx', 'src/index.ts'],
+    cmd: 'cargo',
+    args: ['run', '--manifest-path', '../rust/backend-rs/Cargo.toml', '--bin', 'code-api'],
   };
 }
 

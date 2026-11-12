@@ -1,6 +1,6 @@
 {
   "name": "code",
-  "version": "1.0.0",
+  "version": "0.2.0-beta.1",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "基于本地 Pi 的图形化代码审计工具",
@@ -15,12 +15,14 @@
     "dev:frontend": "npm --workspace frontend run dev",
     "start:backend": "npm --workspace backend run start",
     "build": "npm --workspace frontend run build",
-    "start": "npm --workspace backend run start",
+    "start": "cargo run --manifest-path rust/backend-rs/Cargo.toml --bin code-api",
     "start:web": "npm run build && npm --workspace backend run start",
     "up": "bash scripts/code-up.sh",
     "daemon": "bash scripts/code-daemon.sh",
     "install:all": "npm install",
-    "postinstall": "npm rebuild better-sqlite3 --workspace=backend || true",
+    "test:rs": "cargo test --manifest-path rust/backend-rs/Cargo.toml",
+    "build:native": "node scripts/build-native.mjs",
+    "postinstall": "npm rebuild better-sqlite3 --workspace=backend || true && node scripts/build-native.mjs",
     "setup:linguist": "gem install charlock_holmes --no-document && gem install rugged --no-document -- --use-system-libraries && gem install github-linguist --no-document"
   },
   "devDependencies": {

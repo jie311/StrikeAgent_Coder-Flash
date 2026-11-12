@@ -313,6 +313,8 @@ export interface AgentEvent {
   id: string;
   project_id: string;
   ts: number;
+  /** 写入顺序。同一毫秒的逐字片段不能靠时间戳排序。 */
+  seq?: number;
   kind: string;
   agent: string;
   tool: string;
@@ -358,6 +360,14 @@ export interface Settings {
   poll_interval: string;
   /** Pi 可执行文件路径（库键仍为 claude_path，以免旧设置丢失） */
   claude_path: string;
+  /** Pi 使用的模型 ID */
+  llm_model: string;
+  /** OpenAI 兼容网关地址 */
+  llm_base_url: string;
+  /** 仅提交时携带；读取接口始终为空 */
+  llm_api_key?: string;
+  /** 已保存密钥的掩码提示 */
+  llm_api_key_hint?: string;
   auto_verify: string;
   verify_runtime?: string;
   mini_verify_timeout_sec?: string;

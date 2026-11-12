@@ -57,11 +57,11 @@ cmd_start() {
   if curl -fsS -m 2 "http://127.0.0.1:${BACKEND_PORT}/api/health" >/dev/null 2>&1; then
     echo "[*] 后端 ${BACKEND_PORT} 已在响应，跳过拉起"
   else
-    echo "[*] 后台拉起 supervisor（探活失败会在约 0.5–6s 内重启后端）…"
+    echo "[*] 后台拉起 code-api…"
     (
-      cd "$REPO/backend"
-      nohup env BIND_HOST="$BIND_HOST" PORT="$BACKEND_PORT" \
-        node --disable-warning=DEP0169 supervisor.mjs \
+      cd "$REPO"
+      nohup env CODE_API_PORT="$BACKEND_PORT" \
+        cargo run --manifest-path rust/backend-rs/Cargo.toml --bin code-api \
         >>"$LOG_DIR/daemon-backend.log" 2>&1 &
       echo $! >"$BACKEND_PID_FILE"
     )

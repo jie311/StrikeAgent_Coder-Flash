@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { syncVerifiedFlags, syncFrontendRce, syncVerifyStatusFromCoverage } from '../src/runner';
 import { syncExploitChains } from '../src/exploitChains';
-import { filterComboChainsForPolicy } from '../src/chainRceFilter';
+import { filterComboChainsForPolicy } from '../src/rs';
 import { syncProjectVerificationItems } from '../src/verificationStore';
 
 const partial = process.argv.includes('--partial');

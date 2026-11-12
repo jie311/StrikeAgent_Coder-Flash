@@ -5,7 +5,7 @@ import {
   applySeverityPolicy,
   normalizeSeverity,
   realTeamLabel,
-} from '../src/severityPolicy';
+} from '../src/rs';
 
 const ALL_DONE_SQL =
   "((p.status = 'completed' AND p.verify_status = 'none') OR p.verify_status = 'completed')";

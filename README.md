@@ -190,6 +190,7 @@ AGPL 正文见 [LICENSE](LICENSE)。商业许可条款以邮件约定为准。
 
 本软件仅限在已获明确授权的环境中使用。使用即表示你已获得目标环境的授权，并自行承担合规与后果。作者与夜安团队 SEC 不对滥用、数据损坏或法律纠纷负责。
 
-交流群目前已满。关注公众号「夜安团队SEC」，联系我们拉进群。
 
-![夜安团队SEC 公众号名片](docs/assets/wechat-oa.png)
+添加微信请备注当前项目，如：SAC。
+
+<img src="docs/assets/wechat-group.jpg" alt="夜安-ai自动化交流二群" width="220"> <img src="docs/assets/wechat-huashu.png" alt="花束" width="220">

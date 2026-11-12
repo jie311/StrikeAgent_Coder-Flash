@@ -16,10 +16,10 @@
   max-width: 380px;
   padding: 12px 16px;
   border-radius: var(--radius-md, 8px);
-  background: var(--surface-dark, #181715);
-  color: var(--on-dark, #faf9f5);
+  background: #fff;
+  color: var(--ink, #1b2a4a);
   font-size: 14px;
-  box-shadow: 0 10px 30px rgba(24, 23, 21, 0.28);
+  box-shadow: 0 10px 30px rgba(59, 109, 180, 0.14);
   animation: toastIn 0.22s ease;
 }
 .toast-icon {
@@ -40,7 +40,7 @@
   background: var(--error, #c64545);
 }
 .toast-info .toast-icon {
-  background: var(--primary, #cc785c);
+  background: var(--primary, #3b82f6);
 }
 @keyframes toastIn {
   from {

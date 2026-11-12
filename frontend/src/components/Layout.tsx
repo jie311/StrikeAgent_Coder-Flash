@@ -1,6 +1,8 @@
-import { memo, Suspense, useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { memo, Suspense, useEffect, useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { useNavigate, usePathnameSafe } from '../lib/nav';
 import { api } from '../lib/api';
+import { APP_VERSION } from '../lib/version';
 import NavIcon from './NavIcon';
 import RouteErrorBoundary from './RouteErrorBoundary';
 import './Layout.css';
@@ -132,12 +134,13 @@ const PiHealthStatus = memo(function PiHealthStatus() {
   );
 });
 
-export default function Layout() {
-  const [collapsed, setCollapsed] = useState(
-    () => localStorage.getItem('sidebar_collapsed') === '1'
-  );
+export default function Layout({ children }: { children: ReactNode }) {
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    setCollapsed(localStorage.getItem('sidebar_collapsed') === '1');
+  }, []);
   const navigate = useNavigate();
-  const location = useLocation();
+  const pathname = usePathnameSafe();
 
   const toggle = () => {
     setCollapsed((c) => {
@@ -157,7 +160,7 @@ export default function Layout() {
           {collapsed ? '»' : '«'}
         </button>
 
-        <div className="logo" title="StrikeAgent_Coder-Flash · 代码审计">
+        <div className="logo" title={`StrikeAgent_Coder-Flash · 代码审计 · v${APP_VERSION}`}>
           <img
             className="logo-mark"
             src="/brand-mark.png"
@@ -171,7 +174,10 @@ export default function Layout() {
               <span>StrikeAgent_</span>
               <span>Coder-Flash</span>
             </strong>
-            <span className="logo-tag">代码审计</span>
+            <span className="logo-meta">
+              <span className="logo-tag">代码审计</span>
+              <span className="logo-version">v{APP_VERSION}</span>
+            </span>
           </div>
         </div>
 
@@ -186,24 +192,24 @@ export default function Layout() {
 
         <nav className="nav">
           {NAV.map((n) => (
-            <NavLink
+            <Link
               key={n.to}
-              to={n.to}
+              href={n.to}
               title={n.label}
-              className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}
+              className={'nav-link' + (pathname === n.to || pathname.startsWith(`${n.to}/`) ? ' active' : '')}
             >
               <span className="nav-icon"><NavIcon name={n.icon} /></span>
               <span className="nav-label">{n.label}</span>
-            </NavLink>
+            </Link>
           ))}
         </nav>
 
         <PiHealthStatus />
       </aside>
       <main className="content">
-        <RouteErrorBoundary key={location.pathname}>
+        <RouteErrorBoundary key={pathname}>
           <Suspense fallback={<div className="card">页面加载中…</div>}>
-            <Outlet />
+            {children}
           </Suspense>
         </RouteErrorBoundary>
       </main>

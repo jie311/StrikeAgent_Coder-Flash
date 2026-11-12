@@ -1,5 +1,5 @@
 [Unit]
-Description=StrikeAgent_Coder-Flash API backend (supervisor :8787)
+Description=StrikeAgent_Coder-Flash API backend (code-api :8787)
 After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=60
@@ -7,16 +7,16 @@ StartLimitBurst=20
 
 [Service]
 Type=simple
-WorkingDirectory=__REPO__/backend
+WorkingDirectory=__REPO__
 Environment=NODE_ENV=production
 Environment=HOME=__HOME__
-Environment=BIND_HOST=0.0.0.0
-Environment=PORT=8787
+Environment=BIND_HOST=127.0.0.1
+Environment=CODE_API_PORT=8787
 Environment=BACKEND_MAX_OLD_SPACE_MB=4096
 Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 EnvironmentFile=-__REPO__/backend/data/code-agent.env
 ExecStartPre=/bin/mkdir -p __REPO__/backend/data/logs
-ExecStart=__NODE__ --disable-warning=DEP0169 supervisor.mjs
+ExecStart=/usr/bin/env cargo run --manifest-path rust/backend-rs/Cargo.toml --bin code-api
 Restart=always
 RestartSec=2
 TimeoutStopSec=40

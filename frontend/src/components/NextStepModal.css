@@ -1,7 +1,7 @@
 .nextstep-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(24, 23, 21, 0.45);
+  background: rgba(30, 58, 95, 0.28);
   backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
@@ -14,7 +14,7 @@
   background: var(--surface-card);
   border-radius: 16px;
   padding: 26px 26px 20px;
-  box-shadow: 0 24px 60px rgba(24, 23, 21, 0.28);
+  box-shadow: 0 24px 60px rgba(59, 109, 180, 0.18);
 }
 .nextstep-modal h3 {
   font-size: 18px;

@@ -1,16 +1,16 @@
 {
   "name": "backend",
-  "version": "1.0.0",
+  "version": "0.2.0-beta.1",
   "private": true,
-  "license": "AGPL-3.0-only",
+  "license": "ISC",
   "description": "Code 后端服务",
   "scripts": {
-    "dev": "NODE_OPTIONS=\"${NODE_OPTIONS:+$NODE_OPTIONS }--disable-warning=DEP0169\" tsx watch --clear-screen=false --exclude \"./data/**\" --exclude \"./node_modules/**\" src/index.ts",
-    "start": "node --disable-warning=DEP0169 supervisor.mjs",
-    "start:raw": "node --disable-warning=DEP0169 --import tsx src/index.ts",
-    "test": "tsx --test src/**/*.test.ts",
-    "typecheck": "tsc --noEmit",
-    "maintenance:compact-events": "tsx src/compactEvents.ts"
+    "dev": "cargo run --manifest-path ../rust/backend-rs/Cargo.toml --bin code-api",
+    "start": "cargo run --manifest-path ../rust/backend-rs/Cargo.toml --bin code-api",
+    "start:raw": "cargo run --manifest-path ../rust/backend-rs/Cargo.toml --bin code-api",
+    "test": "cargo test --manifest-path ../rust/backend-rs/Cargo.toml --bin code-api",
+    "typecheck": "cargo check --manifest-path ../rust/backend-rs/Cargo.toml --bin code-api",
+    "maintenance:compact-events": "echo 事件归档由 code-api 进程内的后台任务执行"
   },
   "dependencies": {
     "@microsoft/signalr": "^10.0.0",
@@ -50,6 +50,5 @@
   "main": "index.js",
   "keywords": [],
   "author": "",
-  "license": "ISC",
   "type": "commonjs"
 }

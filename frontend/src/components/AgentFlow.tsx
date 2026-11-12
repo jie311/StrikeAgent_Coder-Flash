@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { animate } from 'animejs';
+import { cancelAnime, prefersReducedMotion } from '../lib/useAnime';
 import type { AgentEvent } from '../lib/types';
 import './AgentFlow.css';
 
@@ -307,13 +308,15 @@ export default function AgentFlow({
     }
 
     const edgeOf = (
+      from: NodeStatus | undefined,
       to: NodeStatus | undefined,
       live: boolean
     ): 'done' | 'flowing' | 'pending' => {
-      // 项目/该泳道未在跑：一律灰线静止，不流动。跑起来再按节点状态点亮。
+      // 泳道没在跑：灰线静止。跑起来后，已走过的线慢流，进出当前节点的线快流。
+      // 第一步没有入边，必须把「离开进行中节点」的那条线也点亮，否则开场完全静止。
       if (!live) return 'pending';
       if (to === 'done' || to === 'skipped') return 'done';
-      if (to === 'active') return 'flowing';
+      if (to === 'active' || from === 'active') return 'flowing';
       return 'pending';
     };
 
@@ -335,8 +338,8 @@ export default function AgentFlow({
         if (verifyCur === e.targetOrder) return verifyRunning ? 'flowing' : 'done';
         return 'pending';
       }
-      if (e.lane === 'audit') return edgeOf(statusOf[e.toId], auditLive);
-      return edgeOf(statusOf[e.toId], verifyLive);
+      if (e.lane === 'audit') return edgeOf(statusOf[e.fromId], statusOf[e.toId], auditLive);
+      return edgeOf(statusOf[e.fromId], statusOf[e.toId], verifyLive);
     });
 
     const liveEvents =
@@ -412,15 +415,22 @@ export default function AgentFlow({
 
   const running = auditRunning || verifyRunning;
   const prevIdx = useRef(-1);
+  const enterAnim = useRef<{ pause?: () => void; cancel?: () => void; revert?: () => void } | null>(null);
   useEffect(() => {
     if (!wrapRef.current) return;
     if (idx !== prevIdx.current) {
       const el = wrapRef.current.querySelector('.gnode.status-active');
-      if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        animate(el, { scale: [0.88, 1], duration: 460, ease: 'outBack' });
+      cancelAnime(enterAnim.current);
+      enterAnim.current = null;
+      if (el && !prefersReducedMotion()) {
+        enterAnim.current = animate(el, { scale: [0.88, 1], duration: 460, ease: 'outBack' });
       }
       prevIdx.current = idx;
     }
+    return () => {
+      cancelAnime(enterAnim.current);
+      enterAnim.current = null;
+    };
   }, [idx]);
 
   const hasMovingEdge = edgeStatus.some((status) => status === 'flowing' || status === 'done');

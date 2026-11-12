@@ -1,0 +1,12 @@
+[package]
+name = "architecture-diagram"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+publish = false
+description = "渲染 README 架构图，替代 docs/assets/render_architecture.py"
+
+[dependencies]
+ab_glyph = "0.2"
+image = "0.25"
+imageproc = "0.25"
